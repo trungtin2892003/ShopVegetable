@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: trungtin
+      MYSQL_DATABASE: vegetableDB
+      MYSQL_USER: trungtin
+      MYSQL_PASSWORD: tin123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vegetableshop
+    ports:
+      - "5000:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      DOTNET_RUNNING_IN_CONTAINER: "true"
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=vegetableDB;User=trungtin;Password=tin123;"
+    volumes:
+      - ./:/src
+    command: dotnet watch run --urls http://0.0.0.0:8080
+
+volumes:
+  mysql_data:

@@ -1,0 +1,18 @@
+﻿@model ShopVegetable.Models.Category
+
+<div class="modal-header">
+    <h5 class="modal-title">Category Details</h5>
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+</div>
+<div class="modal-body">
+    <p><strong>Name:</strong> @Model.CategoryName</p>
+    <p><strong>Alias:</strong> @Model.CategoryAlias</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p>
+        <strong>Image:</strong><br />
+        <img src="@Model.Image" alt="Category Image" style="width:100px;height:auto;" />
+    </p>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+</div>

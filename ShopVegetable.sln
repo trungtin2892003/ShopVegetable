@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopVegetable", "ShopVegetable.csproj", "{299934DB-A842-4E57-AD91-DB7493FB0145}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{299934DB-A842-4E57-AD91-DB7493FB0145}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{299934DB-A842-4E57-AD91-DB7493FB0145}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{299934DB-A842-4E57-AD91-DB7493FB0145}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{299934DB-A842-4E57-AD91-DB7493FB0145}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C152F61-6FCC-415E-9B73-F0AB75727D86}
+	EndGlobalSection
+EndGlobal
