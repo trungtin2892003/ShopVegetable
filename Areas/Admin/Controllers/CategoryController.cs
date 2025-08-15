@@ -99,9 +99,17 @@ namespace ShopVegetable.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(Category category)
         {
             if (!ModelState.IsValid)
-                return PartialView("_CategoryEdit", category);
+                return Json(new { success = false });
 
-            _context.Update(category);
+            var existing = await _context.Categories.FindAsync(category.CategoryId);
+            if (existing == null)
+                return Json(new { success = false });
+
+            existing.CategoryName = category.CategoryName;
+            existing.CategoryAlias = category.CategoryAlias;
+            existing.Description = category.Description;
+            existing.Image = category.Image;
+
             await _context.SaveChangesAsync();
             return Json(new { success = true });
         }

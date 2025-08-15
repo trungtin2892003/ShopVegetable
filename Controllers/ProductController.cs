@@ -8,9 +8,9 @@ namespace ShopVegetable.Controllers
         {
             return View();
         }
-        public IActionResult Details()
+        public IActionResult Detail()
         {
-            return View("Detail");
+            return View();
         }
     }
 }

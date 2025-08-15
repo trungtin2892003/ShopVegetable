@@ -1,69 +1,124 @@
 ﻿@model IEnumerable<ShopVegetable.Models.Category>
 @{
-    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = "Categories";
+	Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+	ViewData["Title"] = "Categories";
 }
 
 <h1>Category List</h1>
-
+<!-- Nút Create -->
+<a class="btn btn-success mb-3" href="@Url.Action("Create", "Category", new { area = "Admin" })">
+    <i class="fa-solid fa-circle-plus"></i></i> Create New
+</a>
 <table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Alias</th>
-            <th>Description</th>
-            <th>Image</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Alias</th>
+			<th>Description</th>
+			<th>Image</th>
+			<th>Action</th>
+		</tr>
+	</thead>
+	<tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            <tr id="row-@item.CategoryId">
                 <td>@item.CategoryName</td>
                 <td>@item.CategoryAlias</td>
                 <td>@item.Description</td>
                 <td><img src="@item.Image" width="60" /></td>
                 <td>
-                    <button class="btn btn-info btn-sm" onclick="loadModal('/Admin/Category/Details/@item.CategoryId')">Details</button>
-                    <button class="btn btn-warning btn-sm" onclick="loadModal('/Admin/Category/Edit/@item.CategoryId')">Edit</button>
-                    <button class="btn btn-danger btn-sm" onclick="loadModal('/Admin/Category/Delete/@item.CategoryId')">Delete</button>
+                    <button class="btn btn-info btn-sm" onclick="loadModal('/Admin/Category/Details/@item.CategoryId')">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                    <button class="btn btn-warning btn-sm" onclick="loadModal('/Admin/Category/Edit/@item.CategoryId')">
+                        <i class="fas fa-wrench"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="loadModal('/Admin/Category/Delete/@item.CategoryId')">
+                        <i class="fas fa-trash"></i>
+                    </button>
                 </td>
             </tr>
         }
-    </tbody>
+	</tbody>
 </table>
 
 <!-- Modal chung -->
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content" id="modalContent">
-        </div>
-    </div>
+	<div class="modal-dialog" role="document">
+		<div class="modal-content" id="modalContent">
+		</div>
+	</div>
 </div>
 
 @section Scripts {
     <script>
+        // Load PartialView vào modal
         function loadModal(url) {
-            $.get(url, function (data) {
+            $.get(url, function(data) {
                 $('#modalContent').html(data);
                 $('#myModal').modal('show');
             });
         }
 
-        // Submit form Edit
-        $(document).on('submit', '#editCategoryForm', function (e) {
+        // --- Edit category via AJAX ---
+        $(document).on('submit', '#editCategoryForm', function(e) {
             e.preventDefault();
-            $.post('/Admin/Category/Edit', $(this).serialize(), function (res) {
-                if (res.success) location.reload();
+            var form = $(this);
+            var token = form.find('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Category/Edit',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    CategoryId: form.find('input[name="CategoryId"]').val(),
+                    CategoryName: form.find('input[name="CategoryName"]').val(),
+                    CategoryAlias: form.find('input[name="CategoryAlias"]').val(),
+                    Description: form.find('textarea[name="Description"]').val(),
+                    Image: form.find('input[name="Image"]').val()
+                },
+                success: function(res) {
+                    if(res.success){
+                        $('#myModal').modal('hide');
+                        var id = form.find('input[name="CategoryId"]').val();
+                        var row = $('#row-' + id);
+                        row.find('td:eq(0)').text(form.find('input[name="CategoryName"]').val());
+                        row.find('td:eq(1)').text(form.find('input[name="CategoryAlias"]').val());
+                        row.find('td:eq(2)').text(form.find('textarea[name="Description"]').val());
+                        row.find('td:eq(3) img').attr('src', form.find('input[name="Image"]').val());
+                    } else {
+                        alert('Update failed.');
+                    }
+                },
+                error: function() {
+                    alert('Error occurred.');
+                }
             });
         });
-
-        // Confirm delete
-        $(document).on('click', '#confirmDelete', function () {
+        // --- Delete category via AJAX ---
+        $(document).on('click', '#confirmDelete', function() {
             var id = $(this).data('id');
-            $.post('/Admin/Category/DeleteConfirmed/' + id, function (res) {
-                if (res.success) location.reload();
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Category/DeleteConfirmed',
+                type: 'POST',
+                data: {
+                    id: id,
+                    __RequestVerificationToken: token
+                },
+                success: function(res) {
+                    if (res.success) {
+                        $('#myModal').modal('hide');
+                        $('#row-' + id).fadeOut();
+                    } else {
+                        alert('Delete failed.');
+                    }
+                },
+                error: function() {
+                    alert('Error occurred.');
+                }
             });
         });
     </script>
