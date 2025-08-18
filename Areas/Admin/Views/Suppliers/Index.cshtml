@@ -1,0 +1,164 @@
+﻿@model X.PagedList.IPagedList<ShopVegetable.Models.Supplier>
+@using X.PagedList.Mvc.Core
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Supplier List";
+    int stt = (Model.PageNumber - 1) * Model.PageSize + 1;
+}
+
+<h1>Supplier List</h1>
+
+<!-- Nút Create -->
+<a class="btn btn-success mb-3" href="@Url.Action("Create", "Suppliers", new { area = "Admin" })">
+    <i class="fa-solid fa-circle-plus"></i> Create New
+</a>
+
+<table class="table table-bordered" id="myTable">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Company Name</th>
+            <th>Logo</th>
+            <th>Contact Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr id="row-@item.SupplierId">
+                <td>@stt</td>
+                <td>@item.CompanyName</td>
+                <td><img src="@item.Logo" width="60" /></td>
+                <td>@item.ContactName</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+                <td>@item.Description</td>
+                <td>
+                    <button class="btn btn-info btn-sm" onclick="loadModal('/Admin/Suppliers/Details/@item.SupplierId')">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                    <button class="btn btn-warning btn-sm" onclick="loadModal('/Admin/Suppliers/Edit/@item.SupplierId')">
+                        <i class="fas fa-wrench"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="loadModal('/Admin/Suppliers/Delete/@item.SupplierId')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+            stt++;
+        }
+    </tbody>
+</table>
+
+<!-- Phân trang -->
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, sortOrder = ViewBag.CurrentSort, currentFilter = ViewBag.CurrentFilter }),
+    new PagedListRenderOptions
+    {
+        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToIndividualPages = true,
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
+
+<!-- Modal chung -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load PartialView vào modal
+        function loadModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#myModal').modal('show');
+            });
+        }
+
+        // --- Edit supplier via AJAX ---
+        $(document).on('submit', '#editSupplierForm', function (e) {
+            e.preventDefault();
+            var form = $(this);
+            var token = form.find('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Suppliers/Edit',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    SupplierId: form.find('input[name="SupplierId"]').val(),
+                    CompanyName: form.find('input[name="CompanyName"]').val(),
+                    Logo: form.find('input[name="Logo"]').val(),
+                    ContactName: form.find('input[name="ContactName"]').val(),
+                    Email: form.find('input[name="Email"]').val(),
+                    Phone: form.find('input[name="Phone"]').val(),
+                    Address: form.find('input[name="Address"]').val(),
+                    Description: form.find('textarea[name="Description"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        $('#myModal').modal('hide');
+                        var id = form.find('input[name="SupplierId"]').val();
+                        var row = $('#row-' + id);
+                        row.find('td:eq(1)').text(form.find('input[name="CompanyName"]').val());
+                        row.find('td:eq(2) img').attr('src', form.find('input[name="Logo"]').val());
+                        row.find('td:eq(3)').text(form.find('input[name="ContactName"]').val());
+                        row.find('td:eq(4)').text(form.find('input[name="Email"]').val());
+                        row.find('td:eq(5)').text(form.find('input[name="Phone"]').val());
+                        row.find('td:eq(6)').text(form.find('input[name="Address"]').val());
+                        row.find('td:eq(7)').text(form.find('textarea[name="Description"]').val());
+                    } else {
+                        alert('Update failed.');
+                    }
+                },
+                error: function () {
+                    alert('Error occurred.');
+                }
+            });
+        });
+
+        // --- Delete supplier via AJAX ---
+        $(document).on('click', '#confirmDelete', function () {
+            var id = $(this).data('id');
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Suppliers/DeleteConfirmed',
+                type: 'POST',
+                data: {
+                    id: id,
+                    __RequestVerificationToken: token
+                },
+                success: function (res) {
+                    if (res.success) {
+                        $('#myModal').modal('hide');
+                        $('#row-' + id).fadeOut(function () {
+                            $(this).remove();
+                            // Cập nhật lại STT
+                            $('#myTable tbody tr').each(function (index) {
+                                $(this).find('td:eq(0)').text(index + 1);
+                            });
+                        });
+                    } else {
+                        alert('Delete failed.');
+                    }
+                },
+                error: function () {
+                    alert('Error occurred.');
+                }
+            });
+        });
+    </script>
+}

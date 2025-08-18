@@ -1,0 +1,52 @@
+﻿@model ShopVegetable.Models.Supplier
+@{
+}
+<div class="modal-header">
+	<h5 class="modal-title">Edit Category</h5>
+	<button type="button" class="close" data-dismiss="modal">&times;</button>
+</div>
+
+<form id="editSupplierForm" method="post">
+	@Html.AntiForgeryToken()
+	@Html.HiddenFor(m => m.SupplierId, new { id = "SupplierId" })
+
+	<div class="modal-body">
+		<div class="form-group">
+			<label for="CompanyName">CompanyName</label>
+			@Html.TextBoxFor(m => m.CompanyName, new { @class = "form-control", name = "CompanyName" })
+		</div>
+
+		<div class="form-group">
+			<label for="Logo">Logo</label>
+			@Html.TextBoxFor(m => m.Logo, new { @class = "form-control", name = "Logo" })
+		</div>
+
+		<div class="form-group">
+			<label for="ContactName">ContactName</label>
+			@Html.TextAreaFor(m => m.ContactName, new { @class = "form-control", name = "ContactName" })
+		</div>
+
+		<div class="form-group">
+			<label for="Email">Email</label>
+			@Html.TextBoxFor(m => m.Email, new { @class = "form-control", name = "Email" })
+		</div>
+		<div class="form-group">
+			<label for="Phone">Phone</label>
+			@Html.TextBoxFor(m => m.Phone, new { @class = "form-control", name = "Phone" })
+		</div>
+		<div class="form-group">
+			<label for="Address">Address</label>
+			@Html.TextBoxFor(m => m.Address, new { @class = "form-control", name = "Email" })
+		</div>
+		<div class="form-group">
+			<label for="Description">Description</label>
+			@Html.TextBoxFor(m => m.Description, new { @class = "form-control", name = "Description" })
+		</div>
+
+	</div>
+
+	<div class="modal-footer">
+		<button type="submit" class="btn btn-primary">Save changes</button>
+		<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+	</div>
+</form>

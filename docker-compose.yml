@@ -21,7 +21,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: ${DOCKERFILE:-Dockerfile}
     container_name: vegetableshop
     ports:
       - "5000:8080"
@@ -29,13 +29,11 @@ services:
       db:
         condition: service_healthy
     environment:
-      DOTNET_USE_POLLING_FILE_WATCHER: "true"
-      DOTNET_RUNNING_IN_CONTAINER: "true"
-      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
       ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=vegetableDB;User=trungtin;Password=tin123;"
     volumes:
       - ./:/src
-    command: dotnet watch run --urls http://0.0.0.0:8080
+    command: ${DOTNET_COMMAND:-dotnet ShopVegetable.dll}
 
 volumes:
   mysql_data:

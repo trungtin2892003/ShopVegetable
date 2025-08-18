@@ -18,31 +18,32 @@
 			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
 			<div class="mb-3">
-				<label asp-for="CategoryName" class="form-label"></label>
+				<label asp-for="CategoryName" class="form-label">Category Name</label>
 				<input asp-for="CategoryName" name="CategoryName" class="form-control" placeholder="Enter category name" />
 				<span asp-validation-for="CategoryName" class="text-danger"></span>
 			</div>
 
 			<div class="mb-3">
-				<label asp-for="CategoryAlias" class="form-label"></label>
+				<label asp-for="CategoryAlias" class="form-label">Category Alias</label>
 				<input asp-for="CategoryAlias" name="CategoryAlias" class="form-control" placeholder="Enter alias" />
 				<span asp-validation-for="CategoryAlias" class="text-danger"></span>
 			</div>
 
 			<div class="mb-3">
-				<label asp-for="Description" class="form-label"></label>
+				<label asp-for="Description" class="form-label">Description</label>
 				<textarea asp-for="Description" name="Description" class="form-control" placeholder="Enter description"></textarea>
 				<span asp-validation-for="Description" class="text-danger"></span>
 			</div>
 
 			<div class="mb-3">
-				<label asp-for="Image" class="form-label"></label>
+				<label asp-for="Image" class="form-label">Image</label>
 				<input asp-for="Image" name="Image" class="form-control" placeholder="Enter image URL" />
 				<span asp-validation-for="Image" class="text-danger"></span>
 			</div>
 			<div class="d-flex justify-content-between">
 				<button type="submit" class="btn btn-primary">Save</button>
-				<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+				<a class="btn btn-secondary" href="@Url.Action("Index", "Category", new { area = "Admin" })">Back to List</a>
+
 			</div>
 		</form>
 	</div>

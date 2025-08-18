@@ -1,0 +1,75 @@
+﻿@model ShopVegetable.Models.Supplier
+
+@{
+	Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+	ViewData["Title"] = "Create Supplier";
+}
+
+<h1>Create Supplier</h1>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-primary">New Supplier</h6>
+	</div>
+	<div class="card-body">
+		<form asp-area="Admin" asp-controller="Supplier" asp-action="Create" method="post">
+			@Html.AntiForgeryToken()
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<div class="mb-3">
+				<label asp-for="CompanyName" class="form-label">Company Name</label>
+				<input asp-for="CompanyName" name="CompanyName" class="form-control" placeholder="Enter Company Name" />
+				<span asp-validation-for="CompanyName" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Logo" class="form-label">Logo</label>
+				<input asp-for="Logo" name="Logo" class="form-control" placeholder="Enter Logo" />
+				<span asp-validation-for="Logo" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="ContactName" class="form-label">Contact Name</label>
+				<input asp-for="ContactName" name="ContactName" class="form-control" placeholder="Enter Contact Name"></input>
+				<span asp-validation-for="ContactName" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Email" class="form-label">Email</label>
+				<input asp-for="Email" name="Email" class="form-control" placeholder="Enter Email" />
+				<span asp-validation-for="Email" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Phone" class="form-label">Phone</label>
+				<input asp-for="Phone" name="Phone" class="form-control" placeholder="Enter Phone" />
+				<span asp-validation-for="Phone" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Address" class="form-label">Address</label>
+				<input asp-for="Address" name="Address" class="form-control" placeholder="Enter Address" />
+				<span asp-validation-for="Address" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Description" class="form-label">Description</label>
+				<textarea asp-for="Description" name="Description" class="form-control" placeholder="Enter Description" ></textarea>
+				<span asp-validation-for="Description" class="text-danger"></span>
+			</div>
+
+			<div class="d-flex justify-content-between">
+				<button type="submit" class="btn btn-primary">Save</button>
+				<a class="btn btn-secondary" href="@Url.Action("Index", "Suppliers", new { area = "Admin" })">Back to List</a>
+
+			</div>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
