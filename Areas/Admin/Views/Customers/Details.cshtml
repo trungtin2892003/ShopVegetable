@@ -1,108 +1,48 @@
 ﻿@model ShopVegetable.Models.Customer
 
 @{
-    ViewData["Title"] = "Details";
+    // Layout = Request.Headers["X-Requested-With"] == "XMLHttpRequest"
+    //     ? null
+    //     : "~/Areas/Admin/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Details</h1>
+<div class="modal-header">
+    <h5 class="modal-title">Customer Details</h5>
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+</div>
 
-<div>
-    <h4>Customer</h4>
-    <hr />
+<div class="modal-body">
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Password)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Password)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FullName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FullName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Gender)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Gender)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BirthDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BirthDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Phone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Phone)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Avatar)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Avatar)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsActive)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsActive)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.RandomKey)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.RandomKey)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Address)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Address)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.UserId)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CreatedDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CreatedDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CreatedBy)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CreatedBy)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.UpdateDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.UpdateDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.UpdateBy)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.UpdateBy)
-        </dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.FullName)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(m => m.FullName)</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Email)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(m => m.Email)</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Phone)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(m => m.Phone)</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Address)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(m => m.Address)</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.BirthDate)</dt>
+        <dd class="col-sm-8">@Model.BirthDate.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Gender)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(m => m.Gender)</dd>
+
+        <dt class="col-sm-4">Username</dt>
+        <dd class="col-sm-8">@Model.User?.UserName</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(m => m.IsActive)</dt>
+        <dd class="col-sm-8">@(Model.IsActive ? "Active" : "Inactive")</dd>
+
+        @* Nếu muốn hiển thị ngày tạo *@
+        @* <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CreatedDate)</dt>
+        <dd class="col-sm-8">@Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</dd> *@
     </dl>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.CustomerId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
 </div>

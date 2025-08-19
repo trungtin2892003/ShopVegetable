@@ -112,7 +112,7 @@ namespace ShopVegetable.Controllers
             _context.Users.Add(user);
             _context.SaveChanges();
 
-            // Tạo customer mới (không cần phone)
+            // Tạo customer 
             var customer = new Customer
             {
                 UserId = user.UserId,

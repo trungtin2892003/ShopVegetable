@@ -9,8 +9,8 @@ public partial class Customer:BaseModel
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int CustomerId { get; set; } 
-
+    public int CustomerId { get; set; }
+     [NotMapped]
     public string? Password { get; set; }
 
     public string FullName { get; set; } = null!;

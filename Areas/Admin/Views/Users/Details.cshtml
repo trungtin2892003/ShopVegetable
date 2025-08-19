@@ -1,0 +1,38 @@
+﻿@model ShopVegetable.Models.User
+
+<div class="modal-header">
+    <h5 class="modal-title">User Details</h5>
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+</div>
+
+<div class="modal-body">
+    <dl class="row">
+        <dt class="col-sm-4">User Name</dt>
+        <dd class="col-sm-8">@Model.UserName</dd>
+
+        <dt class="col-sm-4">Password</dt>
+        <dd class="col-sm-8">@Model.PasswordHash</dd>
+
+        <dt class="col-sm-4">Role</dt>
+        <dd class="col-sm-8">@Model.Role?.RoleName</dd>
+
+        <dt class="col-sm-4">Active</dt>
+        <dd class="col-sm-8">@((Model.IsActive ?? false) ? "Active" : "Inactive")</dd>
+@* 
+        <dt class="col-sm-4">Created Date</dt>
+        <dd class="col-sm-8">@Model.CreatedDate?.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-4">Created By</dt>
+        <dd class="col-sm-8">@Model.CreatedBy</dd>
+
+        <dt class="col-sm-4">Update Date</dt>
+        <dd class="col-sm-8">@Model.UpdateDate?.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-4">Update By</dt>
+        <dd class="col-sm-8">@Model.UpdateBy</dd> *@
+    </dl>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+</div>
