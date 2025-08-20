@@ -1,0 +1,178 @@
+﻿@model X.PagedList.IPagedList<ShopVegetable.Areas.Admin.DTO.ProductDto>
+@using X.PagedList.Mvc.Core
+@{
+    ViewData["Title"] = "Product List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int stt = (Model.PageNumber - 1) * Model.PageSize + 1;
+    string? searchString = ViewBag.SearchString;
+}
+
+<h1 class="mb-4">Product List</h1>
+
+<div class="d-flex justify-content-between mb-3">
+    <a class="btn btn-success" href="@Url.Action("Create", "Products", new { area = "Admin" })">
+        <i class="fa-solid fa-circle-plus"></i> Create New
+    </a>
+
+    <form asp-action="Index" method="get" class="d-flex">
+        <input type="text" name="searchString" class="form-control me-2" placeholder="Search by name..." value="@searchString" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<table class="table table-striped table-bordered" id="productTable">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Name</th>
+            <th>Unit</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Supplier</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr id="row-@item.ProductId">
+                <td>@stt</td>
+                <td>@item.ProductName</td>
+                <td>@item.UnitDescription</td>
+                <td>@(item.UnitPrice.HasValue? item.UnitPrice.Value.ToString("C") : "-")</td>
+                <td>@item.Category?.CategoryName</td>
+                <td>@item.Supplier?.CompanyName</td>
+                <td>
+                    <button class="btn btn-info btn-sm btn-details" data-url="@Url.Action("Details", "Products", new { area = "Admin", id = item.ProductId })">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                    <button class="btn btn-warning btn-sm btn-edit" data-url="@Url.Action("Edit", "Products", new { area = "Admin", id = item.ProductId })">
+                        <i class="fas fa-wrench"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm btn-delete" data-url="@Url.Action("Delete", "Products", new { area = "Admin", id = item.ProductId })" data-id="@item.ProductId">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+            stt++;
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString }),
+    new PagedListRenderOptions
+    {
+        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToIndividualPages = true,
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
+
+<div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load PartialView vào modal
+        function loadModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#myModal').modal('show');
+            });
+        }
+
+        // Gắn sự kiện click cho các nút Details, Edit, Delete
+        $(document).on('click', '.btn-details, .btn-edit, .btn-delete', function () {
+            var url = $(this).data('url');
+            loadModal(url);
+        });
+                // Preview ảnh trực tiếp khi thay đổi URL
+        $(document).on('input', '#ImageInput', function () {
+            var url = $(this).val();
+            if (url) {
+                $('#ImagePreview').attr('src', url).show();
+            } else {
+                $('#ImagePreview').hide();
+            }
+        });
+        // --- Edit product via AJAX (full model) ---
+        $(document).on('submit', '#editProductForm', function (e) {
+            e.preventDefault();
+            var form = $(this);
+            var token = form.find('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Products/Edit',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    ProductId: form.find('input[name="ProductId"]').val(),
+                    ProductName: form.find('input[name="ProductName"]').val(),
+                    AliasName: form.find('input[name="AliasName"]').val(),
+                    UnitDescription: form.find('input[name="UnitDescription"]').val(),
+                    UnitPrice: form.find('input[name="UnitPrice"]').val(),
+                    ManufactureDate: form.find('input[name="ManufactureDate"]').val(),
+                    Discount: form.find('input[name="Discount"]').val(),
+                    ViewCount: form.find('input[name="ViewCount"]').val(),
+                    Description: form.find('textarea[name="Description"]').val(),
+                    CategoryId: form.find('select[name="CategoryId"]').val(),
+                    SupplierId: form.find('select[name="SupplierId"]').val(),
+                    Image: form.find('input[name="Image"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        $('#myModal').modal('hide');
+                        var id = form.find('input[name="ProductId"]').val();
+                        var row = $('#row-' + id);
+                        row.find('td:eq(1)').text(form.find('input[name="ProductName"]').val());
+                        row.find('td:eq(2)').text(form.find('input[name="UnitDescription"]').val());
+                        row.find('td:eq(3)').text(parseFloat(form.find('input[name="UnitPrice"]').val()).toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }));
+                        row.find('td:eq(4)').text(form.find('select[name="CategoryId"] option:selected').text());
+                        row.find('td:eq(5)').text(form.find('select[name="SupplierId"] option:selected').text());
+                    } else {
+                        alert('Update failed.');
+                    }
+                },
+                error: function () {
+                    alert('Error occurred.');
+                }
+            });
+        });
+
+        // --- Delete product via AJAX ---
+        $(document).on('click', '#confirmDelete', function () {
+            var id = $(this).data('id');
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '/Admin/Products/DeleteConfirmed',
+                type: 'POST',
+                data: { id: id, __RequestVerificationToken: token },
+                success: function (res) {
+                    if (res.success) {
+                        $('#myModal').modal('hide');
+                        $('#row-' + id).fadeOut(function () {
+                            $(this).remove();
+                            // Cập nhật lại STT
+                            $('#productTable tbody tr').each(function (index) {
+                                $(this).find('td:eq(0)').text(index + 1);
+                            });
+                        });
+                    } else {
+                        alert('Delete failed.');
+                    }
+                },
+                error: function () {
+                    alert('Error occurred.');
+                }
+            });
+        });
+    </script>
+}

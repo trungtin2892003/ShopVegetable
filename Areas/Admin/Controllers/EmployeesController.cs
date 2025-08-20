@@ -134,7 +134,7 @@ namespace ShopVegetable.Areas.Admin.Controllers
                 existing.Email = employee.Email;
                 existing.UpdateDate = DateTime.Now;
 
-                // Cập nhật User tương ứng
+                // Cập nhật User 
                 if (existing.User != null)
                 {
                     existing.User.UserName = employee.Email;

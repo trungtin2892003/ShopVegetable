@@ -1,49 +1,45 @@
 ﻿@model ShopVegetable.Models.User
 
 <div class="modal-header">
-	<h5 class="modal-title">Edit User</h5>
-	<button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h5 class="modal-title">Edit User</h5>
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
 </div>
 
 <form id="editUserForm" method="post">
-	@Html.AntiForgeryToken()
-	@Html.HiddenFor(m => m.UserId, new { id = "UserId" })
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.UserId, new { id = "UserId" })
+    @Html.Hidden("OriginalRole", Model.RoleId, new { id = "OriginalRole" })
 
-	<div class="modal-body">
-		<div class="form-group">
-			<label asp-for="UserName">UserName</label>
-			<span asp-validation-for="UserName" class="text-danger"></span>
-		</div>
-		<div class="form-group">
-			<label asp-for="PasswordHash"></label>
-			<input asp-for="PasswordHash" class="form-control" />
-			<span asp-validation-for="PasswordHash" class="text-danger"></span>
-		</div>
-		<div class="form-group">
-			<label asp-for="RoleId"></label>
-			<select asp-for="RoleId" class="form-control" asp-items="ViewBag.RoleId"></select>
-			<span asp-validation-for="RoleId" class="text-danger"></span>
-		</div>
-		<div class="form-group">
-			<label asp-for="IsActive"></label>
-			<input asp-for="IsActive" type="checkbox" class="form-check-input" />
-		</div>
-		<div class="form-group">
-			<label asp-for="CreatedDate"></label>
-			<input asp-for="CreatedDate" class="form-control" readonly />
-		</div>
-		<div class="form-group">
-			<label asp-for="CreatedBy"></label>
-			<input asp-for="CreatedBy" class="form-control" readonly />
-		</div>
-		<div class="form-group">
-			<label asp-for="UpdateBy"></label>
-			<input asp-for="UpdateBy" class="form-control" />
-		</div>
-	</div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label asp-for="UserName">UserName</label>
+            <input asp-for="UserName" class="form-control" id="UserName" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
 
-	<div class="modal-footer">
-		<button type="submit" class="btn btn-primary">Save</button>
-		<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-	</div>
+        <div class="form-group">
+            <label asp-for="PasswordHash">Password</label>
+            <input asp-for="PasswordHash" class="form-control" type="password" id="PasswordHash" />
+            <span asp-validation-for="PasswordHash" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="RoleId">Role</label>
+            @Html.DropDownListFor(m => m.RoleId,
+            (SelectList)ViewData["RoleId"],
+                        "--Select Role--",
+                        new { @class = "form-control", id = "RoleId" })
+            <span asp-validation-for="RoleId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group form-check">
+            <input asp-for="IsActive" type="checkbox" class="form-check-input" id="IsActive" />
+            <label class="form-check-label" asp-for="IsActive">Is Active</label>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+    </div>
 </form>

@@ -12,7 +12,7 @@ namespace ShopVegetable
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 
             #region Ket Noi Database
             var connection = builder.Configuration.GetConnectionString("DefaultConnection");

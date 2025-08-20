@@ -48,7 +48,7 @@ namespace ShopVegetable.Controllers
                     };
 
                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
+                    // lưu thông tin người dung(1h nếu không bấm remember,3 ngày nếu bấm)
                     var authProperties = new AuthenticationProperties
                     {
                         IsPersistent = model.RememberMe,

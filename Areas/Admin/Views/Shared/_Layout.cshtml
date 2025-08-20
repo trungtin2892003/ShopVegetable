@@ -17,7 +17,9 @@
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet" />
 	<!-- DataTables CSS -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" />
-
+@* 	<!-- BasicTable CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.basictable/1.0.0/css/basictable.min.css" />
+ *@
 	<!-- Google Fonts -->
 	<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
 
@@ -117,15 +119,6 @@
 					</div>
 				</div>
 			</li>
-
-			<!-- Products -->
-			<li class="nav-item">
-				<a class="nav-link" asp-area="Admin" asp-controller="Products" asp-action="Index">
-					<i class="fas fa-fw fa-box"></i>
-					<span>Products</span>
-				</a>
-			</li>
-
 			<!-- Category (collapse) -->
 			<li class="nav-item">
 				<a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCategory" aria-expanded="false" aria-controls="collapseCategory">
@@ -140,7 +133,34 @@
 					</div>
 				</div>
 			</li>
-
+			<!-- Product (collapse) -->
+			<li class="nav-item">
+				<a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProduct" aria-expanded="false" aria-controls="collapseProduct">
+					<i class="fa-solid fa-box-archive"></i>
+					<span>Product</span>
+				</a>
+				<div id="collapseProduct" class="collapse" data-parent="#accordionSidebar">
+					<div class="bg-white py-2 collapse-inner rounded">
+						<h6 class="collapse-header">User Management:</h6>
+						<a class="collapse-item" asp-area="Admin" asp-controller="Products" asp-action="Index"><i class="fa-solid fa-house"></i> Product Home</a>
+						<a class="collapse-item" asp-area="Admin" asp-controller="Products" asp-action="Create"><i class="fa-solid fa-plus"></i> New Product</a>
+					</div>
+				</div>
+			</li>
+			<!-- Inventory (collapse) -->
+			<li class="nav-item">
+				<a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInventory" aria-expanded="false" aria-controls="collapseInventory">
+					<i class="fa-solid fa-boxes-stacked"></i>
+					<span>Inventory</span>
+				</a>
+				<div id="collapseInventory" class="collapse" data-parent="#accordionSidebar">
+					<div class="bg-white py-2 collapse-inner rounded">
+						<h6 class="collapse-header">User Management:</h6>
+						<a class="collapse-item" asp-area="Admin" asp-controller="Inventories" asp-action="Index"><i class="fa-solid fa-house"></i> Inventory Home</a>
+						<a class="collapse-item" asp-area="Admin" asp-controller="Inventories" asp-action="Create"><i class="fa-solid fa-plus"></i> New Inventory</a>
+					</div>
+				</div>
+			</li>
 			<!-- Supplier (collapse) -->
 			<li class="nav-item">
 				<a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">
@@ -155,6 +175,9 @@
 					</div>
 				</div>
 			</li>
+			
+
+		
 			<!-- Role (collapse) -->
 			<li class="nav-item">
 				<a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRole" aria-expanded="false" aria-controls="collapseRole">
@@ -298,8 +321,9 @@
 	<script src="~/Admin/js/sb-admin-2.min.js"></script>
 
 	<script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
-
-	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@* 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.basictable/1.0.0/js/jquery.basictable.min.js"></script>
+ *@	
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 	@if (ViewData["Title"]?.ToString() == "Dashboard")
 	{

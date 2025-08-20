@@ -3,164 +3,206 @@
 @using X.PagedList
 
 @{
-    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = "User List";
-    int stt = (Model.PageNumber - 1) * Model.PageSize + 1;
+	Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+	ViewData["Title"] = "User List";
+	int stt = (Model.PageNumber - 1) * Model.PageSize + 1;
 }
 
 <h1 class="mb-4">User List</h1>
 
 <a class="btn btn-success mb-3" href="@Url.Action("Create", "Users", new { area = "Admin" })">
-    <i class="fa-solid fa-user-plus"></i> Create New
+	<i class="fa-solid fa-user-plus"></i> Create New
 </a>
 
 <table class="table table-striped table-bordered" id="userTable" style="width:100%">
-    <thead>
-        <tr>
-            <th>STT</th>
-            <th>UserName</th>
-            <th>Role</th>
-            <th>Is Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr id="row-@item.UserId">
-                <td>@stt</td>
-                <td>@item.UserName</td>
-                <td>@item.Role?.RoleName</td>
-                <td>
-                    @if (item.IsActive == true)
-                    {
-                        <span class="badge bg-success">Active</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-secondary">Inactive</span>
-                    }
-                </td>
-                <td>
-                    <button class="btn btn-info btn-sm btn-details" data-url="/Admin/Users/Details/@item.UserId">
-                        <i class="fas fa-info-circle"></i>
-                    </button>
-                    <button class="btn btn-warning btn-sm btn-edit" data-url="/Admin/Users/Edit/@item.UserId">
-                        <i class="fas fa-user-edit"></i>
-                    </button>
-                    <button class="btn btn-danger btn-sm btn-delete" data-url="/Admin/Users/Delete/@item.UserId" data-id="@item.UserId">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-            stt++;
-        }
-    </tbody>
+	<thead>
+		<tr>
+			<th>STT</th>
+			<th>UserName</th>
+			<th>Role</th>
+			<th>Is Active</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr id="row-@item.UserId">
+				<td>@stt</td>
+				<td>@item.UserName</td>
+				<td>@item.Role?.RoleName</td>
+				<td>
+					@if (item.IsActive == true)
+					{
+						<span class="badge bg-success">Active</span>
+					}
+					else
+					{
+						<span class="badge bg-secondary">Inactive</span>
+					}
+				</td>
+				<td>
+					<button class="btn btn-info btn-sm btn-details" data-url="/Admin/Users/Details/@item.UserId">
+						<i class="fas fa-info-circle"></i>
+					</button>
+					<button class="btn btn-warning btn-sm btn-edit" data-url="/Admin/Users/Edit/@item.UserId">
+						<i class="fas fa-user-edit"></i>
+					</button>
+					<button class="btn btn-danger btn-sm btn-delete" data-url="/Admin/Users/Delete/@item.UserId" data-id="@item.UserId">
+						<i class="fas fa-trash"></i>
+					</button>
+				</td>
+			</tr>
+			stt++;
+		}
+	</tbody>
 </table>
 
 <!-- Pagination -->
 <div class="d-flex justify-content-center">
-    @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
-    new PagedListRenderOptions
-    {
-        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
-        DisplayLinkToLastPage = PagedListDisplayMode.Always,
-        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-        DisplayLinkToNextPage = PagedListDisplayMode.Always,
-        DisplayLinkToIndividualPages = true,
-        MaximumPageNumbersToDisplay = 5
-    })
+	@Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+	new PagedListRenderOptions
+	{
+		DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+		DisplayLinkToLastPage = PagedListDisplayMode.Always,
+		DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+		DisplayLinkToNextPage = PagedListDisplayMode.Always,
+		DisplayLinkToIndividualPages = true,
+		MaximumPageNumbersToDisplay = 5
+	})
 </div>
 
 <!-- Modal -->
 <div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content" id="modalContent"></div>
-    </div>
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" id="modalContent"></div>
+	</div>
 </div>
 
 @section Scripts {
-    <script>
-        function loadModal(url) {
-            $.get(url, function (data) {
-                $('#modalContent').html(data);
-                $('#myModal').modal('show');
-            });
-        }
+	<script>
+				document.addEventListener("DOMContentLoaded", function () {
 
-        $(document).on('click', '.btn-details, .btn-edit, .btn-delete', function () {
-            var url = $(this).data('url');
-            loadModal(url);
-        });
+					// --- Hàm mở modal ---
+					function loadModal(url) {
+						fetch(url)
+							.then(response => response.text())
+							.then(html => {
+								document.getElementById("modalContent").innerHTML = html;
+								$("#myModal").modal("show");
+							});
+					}
 
-                // --- Edit User via AJAX ---
-        $(document).on('submit', '#editUserForm', function (e) {
-            e.preventDefault();
-            var form = $(this);
-            var token = form.find('input[name="__RequestVerificationToken"]').val();
+					// --- Mở modal cho Details / Edit / Delete ---
+					document.querySelectorAll(".btn-details, .btn-edit, .btn-delete").forEach(btn => {
+						btn.addEventListener("click", function () {
+							const url = this.getAttribute("data-url");
+							loadModal(url);
+						});
+					});
 
-            var userData = {
-                __RequestVerificationToken: token,
-                UserId: form.find('input[name="UserId"]').val(),
-                UserName: form.find('input[name="UserName"]').val(),
-                PasswordHash: form.find('input[name="PasswordHash"]').val(),
-                RoleId: form.find('select[name="RoleId"]').val(),
-                IsActive: form.find('input[name="IsActive"]').prop('checked'),
-                UpdateBy: form.find('input[name="UpdateBy"]').val()
-            };
+		// --- Validate Email ---
+		function isValidEmail(email) {
+			const regex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+			return regex.test(email);
+		}
 
-            $.ajax({
-                url: '/Admin/Users/Edit', // Controller action
-                type: 'POST',
-                data: userData,
-                success: function (res) {
-                    if (res.success) {
-                        $('#myModal').modal('hide');
-                        var id = userData.UserId;
-                        var row = $('#row-' + id);
+		// --- Delegate sự kiện submit cho form Edit ---
+		document.addEventListener("submit", function (e) {
+			if (e.target && e.target.id === "editUserForm") {
+				e.preventDefault();
 
-                        row.find('td:eq(0)').text(userData.UserName);
-                        row.find('td:eq(1)').text(userData.PasswordHash);
-                        row.find('td:eq(2)').text(userData.IsActive ? "Active" : "Inactive");
-                        row.find('td:eq(3)').text($('#RoleId option:selected').text());
-                        row.find('td:eq(7)').text(userData.UpdateBy);
-                    } else {
-                        alert(res.message || 'Update failed.');
-                    }
-                },
-                error: function () {
-                    alert('An error occurred during the update.');
-                }
-            });
-        });
+				const form = e.target;
+				const token = form.querySelector('input[name="__RequestVerificationToken"]').value;
 
+				const userId = form.querySelector("#UserId").value;
 
-        // Delete confirm
-        $(document).on('click', '#confirmDelete', function () {
-            var id = $(this).data('id');
-            var token = $('input[name="__RequestVerificationToken"]').val();
+				// Lấy UserName mới nhập
+				let userName = form.querySelector("#UserName")?.value.trim();
 
-            $.ajax({
-                url: '/Admin/Users/DeleteConfirmed',
-                type: 'POST',
-                data: { id: id, __RequestVerificationToken: token },
-                success: function (res) {
-                    if (res.success) {
-                        $('#myModal').modal('hide');
-                        $('#row-' + id).fadeOut(function () {
-                            $(this).remove();
-                            $('#userTable tbody tr').each(function (index) {
-                                $(this).find('td:eq(0)').text(index + 1);
-                            });
-                        });
-                    } else {
-                        alert('Delete failed.');
-                    }
-                },
-                error: function () {
-                    alert('Error occurred.');
-                }
-            });
-        });
-    </script>
+				// Lấy UserName cũ từ row (giữ lại nếu không nhập)
+				if (!userName) {
+					userName = document.querySelector(`#row-${userId} td:nth-child(2)`).innerText.trim();
+				}
+
+				const password = form.querySelector("#PasswordHash")?.value.trim();
+				const roleId = form.querySelector("#RoleId").value;
+				const roleText = form.querySelector("#RoleId option:checked").text;
+				const isActive = form.querySelector("#IsActive").checked;
+
+				// Validate: nếu có nhập UserName
+				if (form.querySelector("#UserName")?.value.trim()) {
+					if (roleText === "Employee" && !isValidEmail(userName)) {
+						alert("UserName phải là Email hợp lệ vì Role là Employee!");
+						return;
+					}
+				}
+
+				const formData = new URLSearchParams();
+				formData.append("__RequestVerificationToken", token);
+				formData.append("UserId", userId);
+				formData.append("UserName", userName);
+				formData.append("PasswordHash", password);
+				formData.append("RoleId", roleId);
+				formData.append("IsActive", isActive);
+
+				fetch("/Admin/Users/Edit", {
+					method: "POST",
+					headers: { "Content-Type": "application/x-www-form-urlencoded" },
+					body: formData
+				})
+					.then(res => res.json())
+					.then(res => {
+						if (res.success) {
+							$("#myModal").modal("hide");
+							const row = document.getElementById("row-" + userId);
+							row.querySelector("td:nth-child(2)").innerText = userName;
+							row.querySelector("td:nth-child(3)").innerText = roleText;
+							row.querySelector("td:nth-child(4)").innerHTML = isActive
+								? '<span class="badge bg-success">Active</span>'
+								: '<span class="badge bg-secondary">Inactive</span>';
+						} else {
+							alert(res.message || "Update failed.");
+						}
+					})
+					.catch(() => alert("An error occurred during the update."));
+			}
+		});
+
+					// --- Delegate sự kiện Delete Confirm ---
+					document.addEventListener("click", function (e) {
+						if (e.target && e.target.id === "confirmDelete") {
+							const id = e.target.getAttribute("data-id");
+							const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+							const formData = new URLSearchParams();
+							formData.append("id", id);
+							formData.append("__RequestVerificationToken", token);
+
+							fetch("/Admin/Users/DeleteConfirmed", {
+								method: "POST",
+								headers: { "Content-Type": "application/x-www-form-urlencoded" },
+								body: formData
+							})
+								.then(res => res.json())
+								.then(res => {
+									if (res.success) {
+										$("#myModal").modal("hide");
+										const row = document.getElementById("row-" + id);
+										row.remove();
+
+										// Cập nhật lại STT
+										document.querySelectorAll("#userTable tbody tr").forEach((tr, index) => {
+											tr.querySelector("td:nth-child(1)").innerText = index + 1;
+										});
+									} else {
+										alert("Delete failed.");
+									}
+								})
+								.catch(() => alert("Error occurred."));
+						}
+					});
+
+				});
+	</script>
 }
