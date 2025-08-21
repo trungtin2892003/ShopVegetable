@@ -1,38 +1,98 @@
-﻿@model ShopVegetable.Models.User
+﻿@model ShopVegetable.Areas.Admin.DTO.ProductDto
 
 <div class="modal-header">
-    <h5 class="modal-title">User Details</h5>
+    <h5 class="modal-title">Product Details</h5>
     <button type="button" class="close" data-dismiss="modal">&times;</button>
 </div>
 
 <div class="modal-body">
     <dl class="row">
-        <dt class="col-sm-4">User Name</dt>
-        <dd class="col-sm-8">@Model.UserName</dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ProductName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ProductName)
+        </dd>
 
-@*         <dt class="col-sm-4">Password</dt>
-        <dd class="col-sm-8">@Model.PasswordHash</dd>
- *@
-        <dt class="col-sm-4">Role</dt>
-        <dd class="col-sm-8">@Model.Role?.RoleName</dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.AliasName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.AliasName)
+        </dd>
 
-        <dt class="col-sm-4">Active</dt>
-        <dd class="col-sm-8">@((Model.IsActive ?? false) ? "Active" : "Inactive")</dd>
-@* 
-        <dt class="col-sm-4">Created Date</dt>
-        <dd class="col-sm-8">@Model.CreatedDate?.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Category.CategoryName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Category.CategoryName)
+        </dd>
 
-        <dt class="col-sm-4">Created By</dt>
-        <dd class="col-sm-8">@Model.CreatedBy</dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Supplier.CompanyName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Supplier.CompanyName)
+        </dd>
 
-        <dt class="col-sm-4">Update Date</dt>
-        <dd class="col-sm-8">@Model.UpdateDate?.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.UnitDescription)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.UnitDescription)
+        </dd>
 
-        <dt class="col-sm-4">Update By</dt>
-        <dd class="col-sm-8">@Model.UpdateBy</dd> *@
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.UnitPrice)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.UnitPrice)
+        </dd>
+
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ManufactureDate)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ManufactureDate)
+        </dd>
+
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Discount)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Discount)
+        </dd>
+
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ViewCount)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ViewCount)
+        </dd>
+
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Image)
+        </dt>
+        <dd class="col-sm-8">
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <img src="@Url.Content("~/uploads/" + Model.Image)" alt="Product Image" class="img-fluid" style="max-width: 150px;" />
+            }
+            else
+            {
+                <span>No image available</span>
+            }
+        </dd>
     </dl>
 </div>
 
 <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
 </div>

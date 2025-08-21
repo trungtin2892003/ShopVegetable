@@ -1,88 +1,90 @@
 ﻿@model ShopVegetable.Areas.Admin.DTO.ProductDto
 @{
-    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = "Create Product";
+	Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+	ViewData["Title"] = "Create Product";
 }
 
 <h1 class="mb-4">Create Product</h1>
 
 <form asp-action="Create" asp-controller="Products" asp-area="Admin" method="post">
-    @Html.AntiForgeryToken()
+	@Html.AntiForgeryToken()
 
-    <div class="row">
-        <!-- Cột 1 -->
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label asp-for="ProductName" class="form-label">Product Name</label>
-                <input asp-for="ProductName"  class="form-control" />
-                <span asp-validation-for="ProductName" class="text-danger"></span>
-            </div>
+	<div class="row">
+		<!-- Cột 1 -->
+		<div class="col-md-6">
+			<div class="mb-3">
+				<label asp-for="ProductName" class="form-label">Product Name</label>
+				<input asp-for="ProductName" name="ProductName" class="form-control" />
+				<span asp-validation-for="ProductName" class="text-danger"></span>
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="AliasName" class="form-label">Alias Name</label>
-                <input asp-for="AliasName" name="AliasName" class="form-control" />
-            </div>
+			<div class="mb-3">
+				<label asp-for="AliasName" class="form-label">Alias Name</label>
+				<input asp-for="AliasName" name="AliasName" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="CategoryId" class="form-label">Category</label>
-                <select asp-for="CategoryId"  class="form-select" asp-items="ViewBag.Categories">
-                    <option value="">-- Select Category --</option>
-                </select>
-            </div>
+			<div class="mb-3">
+				<label asp-for="CategoryId" class="form-label">Category</label>
+				@Html.DropDownListFor(m => m.CategoryId,
+				(SelectList)ViewData["Categories"],
+								"-- Select Category --",
+								new { @class = "form-control", id = "CategoryId" })
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="UnitDescription" class="form-label">Unit Description</label>
-                <input asp-for="UnitDescription" name="UnitDescription" class="form-control" />
-            </div>
+			<div class="mb-3">
+				<label asp-for="UnitDescription" class="form-label">Unit Description</label>
+				<input asp-for="UnitDescription" name="UnitDescription" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="UnitPrice" class="form-label">Unit Price</label>
-                <input asp-for="UnitPrice" name="UnitPrice" class="form-control" />
-            </div>
+			<div class="mb-3">
+				<label asp-for="UnitPrice" class="form-label">Unit Price</label>
+				<input asp-for="UnitPrice" name="UnitPrice" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="Image" class="form-label">Image</label>
-                <input asp-for="Image" name="Image" class="form-control" />
-            </div>
-        </div>
+			<div class="mb-3">
+				<label asp-for="Image" class="form-label">Image</label>
+				<input asp-for="Image" name="Image" class="form-control" />
+			</div>
+		</div>
 
-        <!-- Cột 2 -->
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label asp-for="ManufactureDate" class="form-label">Manufacture Date</label>
-                <input asp-for="ManufactureDate" name="ManufactureDate" type="date" class="form-control" />
-            </div>
+		<!-- Cột 2 -->
+		<div class="col-md-6">
+			<div class="mb-3">
+				<label asp-for="ManufactureDate" class="form-label">Manufacture Date</label>
+				<input asp-for="ManufactureDate" name="ManufactureDate" type="date" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="Discount" class="form-label">Discount</label>
-                <input asp-for="Discount" name="Discount" class="form-control" />
-            </div>
+			<div class="mb-3">
+				<label asp-for="Discount" class="form-label">Discount</label>
+				<input asp-for="Discount" name="Discount" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="ViewCount" class="form-label">View Count</label>
-                <input asp-for="ViewCount" name="ViewCount" class="form-control" />
-            </div>
+			<div class="mb-3">
+				<label asp-for="ViewCount" class="form-label">View Count</label>
+				<input asp-for="ViewCount" name="ViewCount" class="form-control" />
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="Description" class="form-label">Description</label>
-                <textarea asp-for="Description" name="Description" class="form-control"></textarea>
-            </div>
+			<div class="mb-3">
+				<label asp-for="Description" class="form-label">Description</label>
+				<textarea asp-for="Description" name="Description" class="form-control"></textarea>
+			</div>
 
-            <div class="mb-3">
-                <label asp-for="SupplierId" class="form-label">Supplier</label>
-                <select asp-for="SupplierId"  class="form-select" asp-items="ViewBag.Suppliers">
-                    <option value="">-- Select Supplier --</option>
-                </select>
-            </div>
-        </div>
-    </div>
+			<div class="mb-3">
+				<label asp-for="SupplierId" class="form-label">Supplier</label>
+				@Html.DropDownListFor(m => m.SupplierId,
+								(SelectList)ViewData["Suppliers"],  // Sử dụng cú pháp chỉ mục
+								"-- Select Supplier --",
+								new { @class = "form-control", id = "SupplierId" })
+			</div>
+		</div>
+	</div>
 
-    <div class="text-end mt-3">
-        <button type="submit" class="btn btn-success">Create</button>
-        <a class="btn btn-secondary" href="@Url.Action("Index", "Products", new { area = "Admin" })">Back to List</a>
-    </div>
+	<div class="text-end mt-3">
+		<button type="submit" class="btn btn-success">Create</button>
+		<a class="btn btn-secondary" href="@Url.Action("Index", "Products", new { area = "Admin" })">Back to List</a>
+	</div>
 </form>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+	<partial name="_ValidationScriptsPartial" />
 }

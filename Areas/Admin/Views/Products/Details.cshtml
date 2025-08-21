@@ -1,79 +1,98 @@
-﻿@model ShopVegetable.Models.Product
+﻿@model ShopVegetable.Areas.Admin.DTO.ProductDto
 
 <div class="modal-header">
-    <h5 class="modal-title">Edit Product</h5>
-    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <h5 class="modal-title">Product Details</h5>
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
 </div>
 
 <div class="modal-body">
-    <form id="editProductForm">
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(m => m.ProductId)
+    <dl class="row">
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ProductName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ProductName)
+        </dd>
 
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label class="form-label">Product Name</label>
-                @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.AliasName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.AliasName)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Alias Name</label>
-                @Html.TextBoxFor(m => m.AliasName, new { @class = "form-control" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Category.CategoryName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Category.CategoryName)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Unit Description</label>
-                @Html.TextBoxFor(m => m.UnitDescription, new { @class = "form-control" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Supplier.CompanyName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Supplier.CompanyName)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Price</label>
-                @Html.TextBoxFor(m => m.UnitPrice, new { @class = "form-control", type = "number", step = "0.01" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.UnitDescription)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.UnitDescription)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Manufacture Date</label>
-                @Html.TextBoxFor(m => m.ManufactureDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.UnitPrice)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.UnitPrice)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Discount (%)</label>
-                @Html.TextBoxFor(m => m.Discount, new { @class = "form-control", type = "number", step = "0.01" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ManufactureDate)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ManufactureDate)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">View Count</label>
-                @Html.TextBoxFor(m => m.ViewCount, new { @class = "form-control", type = "number" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Discount)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Discount)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Category</label>
-                @Html.DropDownListFor(m => m.CategoryId, new SelectList(ViewBag.Categories, "CategoryId", "CategoryName", Model.CategoryId), "Select Category", new { @class = "form-select" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ViewCount)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ViewCount)
+        </dd>
 
-            <div class="col-md-6">
-                <label class="form-label">Supplier</label>
-                @Html.DropDownListFor(m => m.SupplierId, new SelectList(ViewBag.Suppliers, "SupplierId", "CompanyName", Model.SupplierId), "Select Supplier", new { @class = "form-select" })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
 
-            <div class="col-12">
-                <label class="form-label">Description</label>
-                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 3 })
-            </div>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Image)
+        </dt>
+        <dd class="col-sm-8">
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <img src="@Url.Content("~/uploads/" + Model.Image)" alt="Product Image" class="img-fluid" style="max-width: 150px;" />
+            }
+            else
+            {
+                <span>No image available</span>
+            }
+        </dd>
+    </dl>
+</div>
 
-            <div class="col-12">
-                <label class="form-label">Image</label>
-                @Html.TextBoxFor(m => m.Image, new { @class = "form-control" })
-                @if (!string.IsNullOrEmpty(Model.Image))
-                {
-                    <img src="@Url.Content("~/uploads/" + Model.Image)" alt="Product Image" class="img-fluid mt-2" style="max-height:150px;" />
-                }
-            </div>
-        </div>
-
-        <div class="modal-footer mt-3">
-            <button type="submit" class="btn btn-primary">Save</button>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        </div>
-    </form>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
 </div>

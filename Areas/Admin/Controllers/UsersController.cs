@@ -110,12 +110,10 @@ namespace ShopVegetable.Areas.Admin.Controllers
         }
 
         // POST: Admin/Users/Edit
-        // POST: Admin/Users/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([FromForm] User user)
         {
-            // Bỏ qua validate mặc định
             ModelState.Remove("UserName");
             ModelState.Remove("PasswordHash");
             ModelState.Remove("Role");

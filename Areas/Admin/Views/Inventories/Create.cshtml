@@ -1,6 +1,8 @@
-﻿@model ShopVegetable.Models.Inventory
+﻿@model ShopVegetable.Areas.Admin.DTO.InventoryDto
 
 @{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
     ViewData["Title"] = "Create";
 }
 
@@ -26,16 +28,7 @@
                 <input asp-for="WarehouseLocation" class="form-control" />
                 <span asp-validation-for="WarehouseLocation" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="CreatedBy" class="control-label"></label>
-                <input asp-for="CreatedBy" class="form-control" />
-                <span asp-validation-for="CreatedBy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UpdateBy" class="control-label"></label>
-                <input asp-for="UpdateBy" class="form-control" />
-                <span asp-validation-for="UpdateBy" class="text-danger"></span>
-            </div>
+           
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>

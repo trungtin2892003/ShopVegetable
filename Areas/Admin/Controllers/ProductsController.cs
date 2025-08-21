@@ -105,9 +105,7 @@ namespace ShopVegetable.Areas.Admin.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError("", $"Error: {ex.Message}");
-                //ModelState.AddModelError("", "Error occurred while creating product");
-                ViewData["Category"] = new SelectList(await _context.Categories.ToListAsync(), "CategoryId", "CategoryName");
-                ViewData["Suppliers"] = new SelectList(await _context.Suppliers.ToListAsync(), "SupplierId", "CompanyName");
+                await LoadDropdowns(dto.CategoryId, dto.SupplierId);
                 return View(dto);
             }
         }
@@ -261,13 +259,13 @@ namespace ShopVegetable.Areas.Admin.Controllers
 
         private async Task LoadDropdowns(int? categoryId = null, int? supplierId = null)
         {
-            ViewBag.Categories = new SelectList(
+            ViewData["Categories"] = new SelectList(
                     await _context.Categories.ToListAsync(),
                     "CategoryId",
                     "CategoryName",
                     categoryId);
 
-            ViewBag.Suppliers = new SelectList(
+            ViewData["Suppliers"] = new SelectList(
                 await _context.Suppliers.ToListAsync(),
                 "SupplierId",
                 "CompanyName",
